@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DREAM-GYM - {% block title %}{% endblock %}</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS for gym theme -->
+    <style>
+        body {
+            background-color: #1a1a1a; /* Dark background */
+            color: #f8f9fa; /* Light text */
+            font-family: 'Arial', sans-serif;
+            background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99f2b1c?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); /* Gym background image */
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+        }
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.8); /* Semi-transparent dark navbar */
+        }
+        .navbar-brand, .nav-link {
+            color: #ffc107 !important; /* Amber/gold for branding and links */
+            font-weight: bold;
+        }
+        .container {
+            background-color: rgba(0, 0, 0, 0.85); /* Slightly darker container background for readability */
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5); /* Cyan glow effect */
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            color: #00bcd4; /* Cyan headings */
+            font-weight: bold;
+        }
+        .card {
+            background-color: rgba(25, 25, 25, 0.9); /* Darker card background */
+            color: #f8f9fa;
+            border: 1px solid #00bcd4; /* Cyan border for cards */
+            margin-bottom: 15px;
+        }
+        .btn-primary {
+            background-color: #ffc107; /* Amber button */
+            border-color: #ffc107;
+            color: #1a1a1a;
+            font-weight: bold;
+        }
+        .btn-primary:hover {
+            background-color: #e0a800; /* Darker amber on hover */
+            border-color: #e0a800;
+        }
+        .btn-info {
+            background-color: #00bcd4; /* Cyan button */
+            border-color: #00bcd4;
+            color: #1a1a1a;
+            font-weight: bold;
+        }
+        .btn-info:hover {
+            background-color: #0097a7; /* Darker cyan on hover */
+            border-color: #0097a7;
+        }
+        .table {
+            color: #f8f9fa;
+        }
+        .table th {
+            color: #ffc107; /* Amber table headers */
+        }
+        .badge-success {
+            background-color: #28a745;
+        }
+        .badge-danger {
+            background-color: #dc3545;
+        }
+        .badge-warning {
+            background-color: #ffc107;
+            color: #1a1a1a;
+        }
+        .form-control {
+            background-color: #333;
+            color: #f8f9fa;
+            border-color: #00bcd4;
+        }
+        .form-control:focus {
+            background-color: #444;
+            color: #f8f9fa;
+            border-color: #ffc107;
+            box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+        }
+        select.form-control option {
+            background-color: #333;
+            color: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <a class="navbar-brand" href="{% url 'sport:home' %}">DREAM-GYM</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item active">
+                    <a class="nav-link" href="{% url 'sport:member_list' %}">Membres <span class="sr-only">(current)</span></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'sport:add_contribution' %}">Ajouter Contribution</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

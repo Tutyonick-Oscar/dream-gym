@@ -1,0 +1,52 @@
+{% extends 'sport/base.html' %}
+{% load humanize %}
+
+{% block title %}Liste des Membres{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Gestion des Membres <i class="fas fa-dumbbell"></i></h1>
+
+<div class="card p-4 mb-4">
+    <h2 class="h4 text-center mb-3">Ajouter une nouvelle contribution</h2>
+    <form method="post" action="{% url 'sport:add_contribution' %}" class="form-row align-items-center">
+        {% csrf_token %}
+        <div class="col-md-5 mb-2">
+            {{ form.member.label_tag }}
+            {{ form.member }}
+        </div>
+        <div class="col-md-4 mb-2">
+            {{ form.amount.label_tag }}
+            {{ form.amount }}
+        </div>
+        <div class="col-md-3 mb-2">
+            <button type="submit" class="btn btn-primary btn-block">Enregistrer Paiement</button>
+        </div>
+    </form>
+</div>
+
+
+<div class="row">
+    {% for data in member_data %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ data.member.name }}</h5>
+                <p class="card-text">
+                    <strong>Contribution Semaine Actuelle:</strong> <span class="badge {% if data.weekly_contributions >= weekly_target %}badge-success{% else %}badge-warning{% endif %}">{{ data.weekly_contributions|intcomma }} FBU / {{ weekly_target|intcomma }} FBU</span><br>
+                    <strong>Reste à Payer:</strong> <span class="badge badge-info">{{ data.remaining_weekly_contribution|intcomma }} FBU</span><br>
+                    <strong>Dette Totale:</strong> <span class="badge {% if data.total_debt > 0 %}badge-danger{% else %}badge-success{% endif %}">{{ data.total_debt|intcomma }} FBU</span>
+                </p>
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'sport:member_detail' data.member.id %}" class="btn btn-info btn-sm">Détails</a>
+                    <a href="{% url 'sport:add_contribution_to_member' data.member.id %}" class="btn btn-primary btn-sm">Ajouter Contribution</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <p>Aucun membre actif trouvé. <a href="{% url 'admin:sport_member_add' %}" class="btn btn-primary btn-sm">Ajouter un membre</a></p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

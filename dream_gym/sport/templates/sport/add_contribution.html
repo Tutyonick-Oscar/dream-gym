@@ -1,0 +1,21 @@
+{% extends 'sport/base.html' %}
+
+{% block title %}Ajouter une Contribution{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Ajouter une Contribution {% if member %}pour {{ member.name }}{% endif %}</h1>
+
+<div class="card p-4">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary mt-3">Enregistrer Contribution</button>
+    </form>
+</div>
+
+{% if member %}
+<a href="{% url 'sport:member_detail' member.id %}" class="btn btn-info mt-4">Annuler et Retourner aux Détails</a>
+{% else %}
+<a href="{% url 'sport:member_list' %}" class="btn btn-info mt-4">Annuler et Retourner à la Liste</a>
+{% endif %}
+{% endblock %}
